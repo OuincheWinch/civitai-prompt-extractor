@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prompt Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🎨</span>
+        <span class="logo-text">Prompt Extractor</span>
+      </div>
+    </header>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty">
+      <div class="empty-icon">🔍</div>
+      <h3>No Data Found</h3>
+      <p>Right-click an image on Civitai and select <br><strong>"Copy prompt info from image"</strong>.</p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-content" id="content" style="display:none;">
+      <!-- Prompts Segment -->
+      <div class="segment">
+        <div class="segment-header">
+          <span class="segment-title">Prompt</span>
+          <button class="copy-btn mini-btn" id="copyPrompt">Copy</button>
+        </div>
+        <div class="prompt-box text-box" id="promptText"></div>
+      </div>
+
+      <div class="segment" id="negSegment" style="display:none;">
+        <div class="segment-header">
+          <span class="segment-title">Negative Prompt</span>
+          <button class="copy-btn mini-btn" id="copyNeg">Copy</button>
+        </div>
+        <div class="neg-box text-box" id="negText"></div>
+      </div>
+
+      <!-- Generation parameters grid -->
+      <div class="segment">
+        <div class="segment-header">
+          <span class="segment-title">Generation Params</span>
+        </div>
+        <div class="params-grid" id="paramsGrid">
+          <!-- Dynamically populated chips -->
+        </div>
+      </div>
+
+      <!-- Models & Resources Segment -->
+      <div class="segment" id="resourcesSegment" style="display:none;">
+        <div class="segment-header">
+          <span class="segment-title">Models & resources</span>
+        </div>
+        <div class="resources-box" id="resourcesList">
+          <!-- Dynamically populated list -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Footer -->
+    <footer class="footer" id="footer" style="display:none;">
+      <button class="primary-btn" id="copyAll">
+        <span>📋 Copy All (A1111 Format)</span>
+      </button>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-popup" id="toast">Copied to clipboard!</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

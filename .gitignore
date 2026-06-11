@@ -1,0 +1,5 @@
+tasks/
+.vscode/
+test_download.js
+*.zip
+.DS_Store
